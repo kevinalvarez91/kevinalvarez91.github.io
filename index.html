@@ -4,365 +4,844 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F4EEDD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#23283A" media="(prefers-color-scheme: dark)">
-<title>study buddy 📚</title>
+<meta name="theme-color" content="#F3E9D2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F2A2E" media="(prefers-color-scheme: dark)">
+<title>chloes trail</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
   ============================================================
-  EASY EDITS
-  - Her name appears in the <h1>, and the footer.
-  - Teacup lines:   search for  const sips = [
-  - Pocket notes:   search for  const notes = [
-  - Colors:         the --variables at the top of <style>
+  easy edits
+  - trail stops:     each <article class="stop"> in the trail
+  - patches:         search for  const patches = [
+  - marshmallow:     search for  const toast = [
+  - colors:          the --variables at the top of <style>
   ============================================================
 -->
 <style>
   :root {
-    --bg: #F4EEDD;
-    --dot: #E6DCC2;
-    --ink: #4B3A33;
-    --ink-soft: #84706A;
-    --pink: #F7A8B8;
-    --pink-soft: #F8D5DC;
-    --paper: #FFFCF3;
-    --line: #E9DCCB;
-    --sage: #B5CDA8;
-    --leaf: #8DB580;
-    --blue: #B9D3E8;
-    --wood: #D9B48F;
-    --cup: #FFF6F0;
-    --lamp: #FFDB8A;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #F3E9D2;
+    --card: #FBF5E6;
+    --ink: #22332E;
+    --ink-soft: #5D6B62;
+    --forest: #2F5D50;
+    --rust: #C8613A;
+    --mustard: #E2A93B;
+    --pinkish: #E79A8C;
+    --sky-1: #F6C98A;
+    --sky-2: #F0A374;
+    --mtn-1: #9A6F8C;
+    --mtn-2: #6E5677;
+    --mtn-3: #3E7564;
+    --mtn-4: #2F5D50;
+    --line: #D9C9A5;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #23283A; --dot: #2C3248; --ink: #F6ECE6; --ink-soft: #C3B8C4;
-      --pink: #EE9DB0; --pink-soft: #4E3A52; --paper: #313852; --line: #424A68;
-      --sage: #4E6B55; --leaf: #6E9A72; --blue: #3D5170; --wood: #6B5444; --cup: #FFF1EA; --lamp: #FFE7A8;
+      --bg: #1F2A2E; --card: #283639; --ink: #F1E6CF; --ink-soft: #B3B8A8;
+      --forest: #7FB39E; --rust: #E58A5E; --mustard: #EDC062; --pinkish: #E7A497;
+      --sky-1: #3B3D5E; --sky-2: #5B4766; --mtn-1: #4B3F5E; --mtn-2: #3A3350; --mtn-3: #26443C; --mtn-4: #1A3530;
+      --line: #3C4B4C;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #23283A; --dot: #2C3248; --ink: #F6ECE6; --ink-soft: #C3B8C4;
-    --pink: #EE9DB0; --pink-soft: #4E3A52; --paper: #313852; --line: #424A68;
-    --sage: #4E6B55; --leaf: #6E9A72; --blue: #3D5170; --wood: #6B5444; --cup: #FFF1EA; --lamp: #FFE7A8;
+    --bg: #1F2A2E; --card: #283639; --ink: #F1E6CF; --ink-soft: #B3B8A8;
+    --forest: #7FB39E; --rust: #E58A5E; --mustard: #EDC062; --pinkish: #E7A497;
+    --sky-1: #3B3D5E; --sky-2: #5B4766; --mtn-1: #4B3F5E; --mtn-2: #3A3350; --mtn-3: #26443C; --mtn-4: #1A3530;
+    --line: #3C4B4C;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background-color: var(--bg);
-    background-image: radial-gradient(var(--dot) 2px, transparent 2.5px);
-    background-size: 26px 26px;
+    background: var(--bg);
     color: var(--ink);
-    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
+    font-family: "Work Sans", system-ui, -apple-system, sans-serif;
     font-size: 17px;
-    line-height: 1.45;
-    -webkit-tap-highlight-color: transparent;
+    line-height: 1.55;
     overflow-x: hidden;
-  }
-  main {
-    max-width: 440px;
-    margin: 0 auto;
-    padding: 28px 22px 56px;
-    padding-left: max(22px, env(safe-area-inset-left, 0px));
-    padding-right: max(22px, env(safe-area-inset-right, 0px));
   }
   button {
     font: inherit; color: inherit; border: 0; background: none; padding: 0;
-    cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+    cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   }
-  button:focus-visible, input:focus-visible { outline: 3px dashed var(--pink); outline-offset: 4px; border-radius: 18px; }
-  .hand { font-family: "Gaegu", "Chalkboard SE", "Comic Sans MS", cursive; }
+  button:focus-visible { outline: 2px dashed var(--rust); outline-offset: 4px; border-radius: 10px; }
+  .hint { font-size: 13px; color: var(--ink-soft); }
 
-  /* ---------- hero ---------- */
-  .hero { text-align: center; padding-top: 12px; }
-  .hero h1 {
-    font-family: "Gaegu", "Chalkboard SE", cursive;
-    font-weight: 700;
-    font-size: clamp(44px, 13vw, 56px);
-    line-height: 0.95;
-    margin: 0 0 8px;
-    letter-spacing: -0.5px;
+  /* ---------- poster ---------- */
+  .poster { max-width: 520px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 0; }
+  .frame {
+    border: 3px solid var(--ink); border-radius: 6px; overflow: hidden;
+    background: var(--sky-1); position: relative;
   }
-  .hero h1 .love { color: var(--pink); }
-  .hero p.sub { margin: 0 auto; color: var(--ink-soft); max-width: 30ch; }
+  .frame svg { display: block; width: 100%; height: auto; }
+  .poster-title {
+    position: absolute; left: 0; right: 0; top: 16px; text-align: center;
+    font-family: "Fraunces", Georgia, serif; pointer-events: none; color: var(--ink);
+    transition: color .8s;
+  }
+  .poster-title small { display: block; font-family: "Work Sans", sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .14em; }
+  .poster-title b { display: block; font-weight: 900; font-size: clamp(64px, 21vw, 100px); line-height: .85; }
+  .frame.night .poster-title { color: #F1E6CF; }
+  .poster-band {
+    background: var(--ink); color: var(--bg);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em;
+  }
+  .poster-band span:last-child { color: var(--mustard); }
 
-  .cup-wrap { position: relative; margin: 26px auto 0; }
-  .bubble {
-    position: relative;
-    max-width: 260px;
-    background: var(--paper);
-    border: 2.5px solid var(--ink);
-    border-radius: 22px;
-    padding: 10px 16px;
-    font-family: "Gaegu", "Chalkboard SE", cursive;
-    font-size: 22px; line-height: 1.1;
-    min-height: 60px;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 14px;
-    transition: transform .25s cubic-bezier(.3,1.6,.5,1);
-  }
-  .bubble::after {
-    content: ""; position: absolute; left: 50%; bottom: -11px; width: 18px; height: 18px;
-    background: var(--paper); border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
-    transform: translateX(-50%) rotate(45deg);
-  }
-  .bubble.pop { transform: scale(1.06) rotate(1.5deg); }
-  #cup { position: relative; z-index: 2; display: block; width: 210px; margin: 0 auto; }
-  #cup svg { width: 100%; height: auto; overflow: visible; display: block; }
-  #cup .body { transform-origin: 50% 100%; transform-box: fill-box; animation: idle 3.4s ease-in-out infinite; }
-  #cup .steam path { animation: steam 2.8s ease-in-out infinite; }
-  #cup .steam path:nth-child(2) { animation-delay: .9s; }
-  #cup .steam path:nth-child(3) { animation-delay: 1.8s; }
-  #cup.wiggle .body { animation: wiggle .6s cubic-bezier(.3,1.5,.5,1); }
-  #cup .happy { opacity: 0; }
-  #cup.wiggle .happy { opacity: 1; }
-  #cup.wiggle .open { opacity: 0; }
-  @keyframes idle { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-1.5deg); } }
-  @keyframes wiggle {
-    0% { transform: rotate(0) scale(1); } 25% { transform: rotate(-6deg) scale(1.05); }
-    55% { transform: rotate(5deg) scale(.97); } 100% { transform: rotate(0) scale(1); }
-  }
-  @keyframes steam {
-    0% { opacity: 0; transform: translateY(6px); } 40% { opacity: .9; }
-    100% { opacity: 0; transform: translateY(-12px); }
-  }
-  .desk { display: block; width: calc(100% + 44px); margin: -26px -22px 0; height: auto; position: relative; z-index: 1; }
-  .hint { text-align: center; color: var(--ink-soft); font-size: 14px; margin: 8px 0 0; }
+  .night-veil { opacity: 0; transition: opacity 1s; pointer-events: none; }
+  .stars { opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+  .stars circle { animation: twinkle 2.4s ease-in-out infinite; }
+  .stars circle:nth-child(2n) { animation-delay: -1.2s; }
+  .stars circle:nth-child(3n) { animation-delay: -.6s; }
+  @keyframes twinkle { 50% { opacity: .3; } }
+  .frame.night .night-veil { opacity: .78; }
+  .frame.night .stars { opacity: 1; }
+  #sun { cursor: pointer; transition: transform 1.1s cubic-bezier(.5,0,.3,1); }
+  .sun-disc { transition: fill 1s; }
+  .frame.night #sun { transform: translate(50px, -40px) scale(.75); transform-origin: 290px 215px; }
+  .frame.night .sun-disc { fill: #F6EFD8; }
+  .moon-bite { opacity: 0; transition: opacity 1s; }
+  .frame.night .moon-bite { opacity: 1; }
+  .glow-tent { opacity: 0; transition: opacity 1s .4s; }
+  .frame.night .glow-tent { opacity: 1; }
+  #lake { cursor: pointer; }
+  .ripple { fill: none; stroke: #FBF5E6; stroke-width: 2; animation: ripple 1.4s ease-out forwards; transform-box: fill-box; transform-origin: center; }
+  @keyframes ripple { from { transform: scale(.2); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
+  .shoot { stroke: #FBF5E6; stroke-width: 2.5; stroke-linecap: round; animation: shoot 1s ease-out forwards; }
+  @keyframes shoot { from { stroke-dashoffset: 0; opacity: 1; transform: translate(0,0); } to { opacity: 0; transform: translate(-120px, 70px); } }
+  .poster-hint { text-align: center; margin: 8px 0 0; }
 
-  section { margin-top: 64px; }
-  h2 {
-    font-family: "Gaegu", "Chalkboard SE", cursive;
-    font-size: 34px; line-height: 1; margin: 0 0 6px; font-weight: 700;
-  }
-  .lead { margin: 0 0 18px; color: var(--ink-soft); }
+  .intro { max-width: 520px; margin: 0 auto; padding: 26px 22px 0; }
+  .intro p { margin: 0; font-size: 19px; }
+  .intro p + p { margin-top: 10px; color: var(--ink-soft); font-size: 16px; }
 
-  /* ---------- envelope notes ---------- */
-  .env-area { display: grid; justify-items: center; gap: 4px; }
-  #env { width: 170px; transition: transform .2s; }
-  #env:active { transform: scale(.94) rotate(3deg); }
-  #env svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .note {
-    width: 100%;
-    background: var(--paper);
-    border: 2.5px solid var(--ink);
-    border-radius: 6px 22px 6px 6px;
-    padding: 20px 20px 18px;
-    margin-top: 14px;
-    font-family: "Gaegu", "Chalkboard SE", cursive;
-    font-size: 26px; line-height: 1.15;
-    text-align: center;
-    min-height: 120px;
-    display: flex; align-items: center; justify-content: center;
-    transform: rotate(1.5deg);
-    box-shadow: -5px 6px 0 var(--pink-soft);
+  /* ---------- trail ---------- */
+  .trail { position: relative; max-width: 520px; margin: 36px auto 0; padding: 0 22px 0 66px; }
+  .trail::before {
+    content: ""; position: absolute; left: 33px; top: 8px; bottom: 8px;
+    border-left: 3px dashed var(--line);
   }
-  .note.empty { color: var(--ink-soft); font-size: 22px; }
-  .note.show { animation: unfold .5s cubic-bezier(.3,1.5,.5,1); }
-  @keyframes unfold {
-    0% { transform: rotate(1.5deg) scale(.6) translateY(-40px); opacity: 0; }
-    100% { transform: rotate(1.5deg) scale(1) translateY(0); opacity: 1; }
+  .progress {
+    position: absolute; left: 33px; top: 8px; width: 3px; height: 0;
+    background: var(--rust); border-radius: 2px; transform: translateX(-3px);
   }
+  .hiker {
+    position: absolute; left: 21px; top: 0; width: 28px; height: 28px;
+    border-radius: 50%; background: var(--rust); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--rust); display: grid; place-items: center; z-index: 3;
+  }
+  .hiker svg { width: 14px; height: 14px; }
 
-  footer { text-align: center; margin-top: 40px; color: var(--ink-soft); }
-  footer .hand { font-size: 28px; color: var(--ink); display: block; line-height: 1.1; margin-bottom: 4px; }
+  .stop { position: relative; padding-bottom: 52px; }
+  .stop:last-child { padding-bottom: 0; }
+  .pin {
+    position: absolute; left: -44px; top: 4px; width: 22px; height: 22px;
+    background: var(--bg); border: 3px solid var(--forest); border-radius: 50%;
+  }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: .1em; color: var(--rust); margin: 0 0 4px; }
+  .stop h2 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 31px; line-height: 1.08; margin: 0 0 10px; }
+  .stop p { margin: 0 0 10px; }
+  .muted { color: var(--ink-soft); }
 
-  .heart {
-    position: fixed; z-index: 60; width: 26px; height: 24px; pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M13 22.5S1.5 15.4 1.5 7.6A5.8 5.8 0 0 1 13 5a5.8 5.8 0 0 1 11.5 2.6C24.5 15.4 13 22.5 13 22.5Z' fill='%23F7A8B8' stroke='%234B3A33' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;
-    animation: floatUp 1.3s cubic-bezier(.2,.7,.4,1) forwards;
+  .facts { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  .facts li {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
   }
-  .heart.star {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M13 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L13 17.8l-6.3 3.6 1.5-7.1L2.8 9.4 10 8.6Z' fill='%23FFDB8A' stroke='%234B3A33' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  .facts svg { flex: none; width: 22px; height: 22px; margin-top: 2px; }
+
+  /* patches */
+  .patch-row { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+  .patch { width: 74px; height: 74px; flex: none; border-radius: 50%; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .patch svg { width: 100%; height: 100%; display: block; }
+  .patch .art { filter: grayscale(1); opacity: .35; transition: .4s; }
+  .patch .ring { stroke-dasharray: 6 5; transition: stroke-dasharray .3s; }
+  .patch.on { transform: rotate(-8deg) scale(1.04); }
+  .patch.on .art { filter: none; opacity: 1; }
+  .patch.on .ring { stroke-dasharray: none; }
+  .patch:not(.on) { animation: nudge 2.8s ease-in-out infinite; }
+  @keyframes nudge { 0%,85%,100% { transform: rotate(0); } 90% { transform: rotate(-7deg); } 95% { transform: rotate(6deg); } }
+  .patch-text b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 18px; line-height: 1.15; }
+
+  /* ticket */
+  .ticket {
+    margin-top: 14px; display: grid; grid-template-columns: auto 1fr; width: 100%; text-align: left;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 12px; overflow: visible; position: relative;
   }
-  @keyframes floatUp {
-    0% { transform: translate(-50%,-50%) scale(.4) rotate(0); opacity: 1; }
-    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s)) rotate(var(--r)); opacity: 0; }
+  .ticket .stub {
+    background: var(--mustard); color: #22332E; padding: 14px 14px;
+    display: grid; place-items: center; text-align: center; border-right: 2px dashed var(--ink);
+    border-radius: 10px 0 0 10px;
+    font-family: "Fraunces", Georgia, serif; font-weight: 900; line-height: 1;
+    transition: transform .6s cubic-bezier(.3,1.4,.5,1);
+    transform-origin: 100% 0;
+  }
+  .ticket .stub small { display: block; font-family: "Work Sans", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .12em; margin-bottom: 4px; }
+  .ticket .stub span { font-size: 30px; }
+  .ticket .body { padding: 12px 14px; }
+  .ticket .body b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 19px; }
+  .ticket .body span { color: var(--ink-soft); font-size: 15px; }
+  .ticket.torn .stub { transform: rotate(-14deg) translate(-6px, 10px); }
+
+  /* marshmallow */
+  .toaster {
+    margin-top: 14px; background: var(--card); border: 2px solid var(--ink); border-radius: 14px;
+    padding: 14px; display: grid; justify-items: center; gap: 8px; text-align: center;
+  }
+  .toaster svg { width: 100%; max-width: 260px; height: auto; overflow: visible; }
+  #mallow { transition: fill .4s; }
+  .mallow-fire { opacity: 0; transition: opacity .3s; }
+  .toaster.burnt .mallow-fire { opacity: 1; }
+  .camp-flame { transform-origin: 50% 100%; transform-box: fill-box; animation: flick 1.6s ease-in-out infinite; }
+  .camp-flame.b { animation-duration: 1.2s; animation-direction: reverse; }
+  @keyframes flick { 50% { transform: scale(.92, 1.08) rotate(2deg); } }
+  #stick { transform-origin: 100% 100%; transform-box: fill-box; }
+  .toaster.tap #stick { animation: jiggle .35s ease; }
+  @keyframes jiggle { 30% { transform: rotate(-4deg); } 70% { transform: rotate(3deg); } }
+  #toastMsg { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 20px; min-height: 1.3em; }
+  .toast-btn {
+    background: var(--rust); color: #FBF5E6; font-weight: 600; padding: 10px 20px; border-radius: 999px;
+    transition: transform .15s;
+  }
+  .toast-btn:active { transform: scale(.94); }
+
+  /* shared lil card for the new games */
+  .game {
+    margin-top: 14px; background: var(--card); border: 2px solid var(--ink); border-radius: 14px;
+    padding: 14px; display: grid; justify-items: center; gap: 8px; text-align: center;
+  }
+  .game-msg { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 20px; min-height: 1.3em; line-height: 1.2; }
+
+  /* washer */
+  #washer { width: 130px; overflow: visible; }
+  #washer.shake { animation: shake .5s linear; }
+  @keyframes shake { 20%,60% { transform: translateX(-3px) rotate(-1deg); } 40%,80% { transform: translateX(3px) rotate(1deg); } }
+  #drum { transform-origin: 65px 92px; }
+  #washer.shake #drum { animation: spin .8s cubic-bezier(.4,0,.3,1); }
+  @keyframes spin { to { transform: rotate(720deg); } }
+  #suds { opacity: 0; transition: opacity .4s; }
+  #washer.clean #suds { opacity: 1; }
+
+  /* hug meter */
+  #hug {
+    width: 96px; height: 96px; touch-action: none; -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+  }
+  #hug svg { width: 100%; height: 100%; display: block; overflow: visible; transition: transform .1s; }
+  .meter { width: 100%; max-width: 260px; height: 14px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--bg); }
+  .meter i { display: block; height: 100%; width: 0; background: var(--rust); border-radius: 999px; }
+
+  /* constellation */
+  .sky-card { background: #1A2140; border-color: #1A2140; }
+  .sky-card .game-msg { color: #F1E6CF; }
+  .sky-card .hint { color: #B3B8C8; }
+  #constellation { width: 100%; max-width: 320px; height: auto; display: block; }
+  #constellation .bg circle { fill: #F1E6CF; opacity: .35; }
+  #constellation .s { fill: #F1E6CF; cursor: pointer; transition: r .2s; }
+  #constellation .s.next { fill: var(--mustard); animation: pulse 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  #constellation .s.done { fill: #FFE08A; }
+  #constellation .hit { fill: transparent; cursor: pointer; }
+  #constellation line { stroke: #FFE08A; stroke-width: 2; stroke-linecap: round; opacity: .85; }
+  #constellation.complete line { stroke: var(--pinkish); }
+  @keyframes pulse { 50% { transform: scale(1.6); } }
+
+  /* forest bunny */
+  #bunny {
+    position: fixed; right: 18px; bottom: 0; width: 70px; z-index: 40;
+    transform: translateY(110%); transition: transform .5s cubic-bezier(.3,1.4,.5,1);
+  }
+  #bunny.peek { transform: translateY(18%); }
+  #bunny.bye { transform: translateY(110%) translateX(40px); transition: transform .4s ease-in; }
+  #bunny svg { width: 100%; height: auto; display: block; }
+  #bunnySays {
+    position: fixed; right: 16px; bottom: 86px; z-index: 41; max-width: 230px;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 14px 14px 4px 14px;
+    padding: 10px 12px; font-size: 15px; line-height: 1.35;
+    opacity: 0; transform: translateY(8px); transition: .25s; pointer-events: none;
+  }
+  #bunnySays.on { opacity: 1; transform: none; }
+
+  /* ---------- sign-off ---------- */
+  .signoff { max-width: 520px; margin: 60px auto 0; padding: 0 22px 64px; text-align: center; }
+  .sash {
+    display: flex; justify-content: center; gap: 8px; margin: 0 auto 6px;
+  }
+  .sash span {
+    width: 34px; height: 34px; border-radius: 50%; border: 2px dashed var(--line);
+    display: grid; place-items: center; transition: .4s cubic-bezier(.3,1.6,.5,1);
+  }
+  .sash span.on { border: 2px solid var(--ink); transform: scale(1.1); }
+  .sash svg { width: 20px; height: 20px; }
+  #sashMsg { margin: 0 0 30px; min-height: 1.5em; }
+  #signpost { display: block; margin: 0 auto 18px; width: 220px; transform-origin: 50% 100%; }
+  #signpost svg { width: 100%; height: auto; display: block; }
+  #signpost.wob { animation: wob .7s cubic-bezier(.3,1.5,.5,1); }
+  @keyframes wob { 25% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } }
+  .signoff h3 { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 42px; line-height: 1; margin: 0 0 8px; }
+  .signoff p { margin: 0; color: var(--ink-soft); }
+
+  /* confetti bits */
+  .bit {
+    position: fixed; z-index: 50; pointer-events: none; width: 10px; height: 10px; border-radius: 2px;
+    animation: fly 1.1s cubic-bezier(.2,.7,.4,1) forwards;
+  }
+  .bit.leaf { border-radius: 0 70% 0 70%; width: 13px; height: 13px; }
+  .bit.dot { border-radius: 50%; }
+  @keyframes fly {
+    from { transform: translate(-50%,-50%) rotate(0); opacity: 1; }
+    to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)); opacity: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #cup .body, #cup .steam path { animation: none !important; }
-    .note.show { animation: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
-<main>
 
-  <header class="hero">
-    <h1>hi chloe.<br><span class="love">i lavvvv you</span></h1>
-    <p class="sub">Made you a little study buddy for the library. I'm right here next to you.</p>
+<div class="poster">
+  <div class="frame" id="frame">
+    <svg id="scene" viewBox="0 0 400 420" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--sky-1)"/>
+          <stop offset="1" stop-color="var(--sky-2)"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="420" fill="url(#sky)"/>
+      <rect class="night-veil" width="400" height="420" fill="#1A2140"/>
+      <g class="stars" fill="#FBF5E6">
+        <circle cx="40" cy="150" r="1.6"/><circle cx="90" cy="190" r="1.2"/><circle cx="150" cy="140" r="1.8"/>
+        <circle cx="220" cy="180" r="1.3"/><circle cx="260" cy="130" r="1.6"/><circle cx="330" cy="160" r="1.4"/>
+        <circle cx="370" cy="120" r="1.8"/><circle cx="20" cy="220" r="1.2"/><circle cx="350" cy="220" r="1.3"/>
+        <circle cx="300" cy="100" r="1.2"/><circle cx="120" cy="230" r="1.4"/><circle cx="200" cy="120" r="1.1"/>
+      </g>
+      <g id="sun" role="button" aria-label="tap the sun">
+        <circle class="sun-disc" cx="290" cy="215" r="44" fill="var(--mustard)"/>
+        <g class="moon-bite" fill="#D9D0B8"><circle cx="276" cy="205" r="7"/><circle cx="302" cy="230" r="5"/><circle cx="300" cy="198" r="3.5"/></g>
+      </g>
+      <path class="birds" d="M80 168 q6 -6 12 0 q6 -6 12 0 M118 186 q5 -5 10 0 q5 -5 10 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <path d="M0 270 L70 200 L120 240 L190 170 L260 250 L320 205 L400 260 V420 H0 Z" fill="var(--mtn-1)"/>
+      <path d="M190 170 L210 190 L198 194 L186 186 L176 192 Z M70 200 L86 216 L74 218 L64 208 Z" fill="#FBF5E6" opacity=".85"/>
+      <path d="M0 300 L60 260 L130 300 L200 250 L280 305 L350 270 L400 290 V420 H0 Z" fill="var(--mtn-2)"/>
+      <path d="M0 330 C80 300 140 320 210 310 C280 300 340 320 400 310 V420 H0 Z" fill="var(--mtn-3)"/>
+      <path id="lake" d="M40 372 C120 356 300 356 370 374 C300 392 120 392 40 372 Z" fill="var(--sky-2)" opacity=".85"/>
+      <path d="M90 372 h40 M200 368 h60 M160 380 h30" stroke="#FBF5E6" stroke-width="2" stroke-linecap="round" opacity=".6" pointer-events="none"/>
+      <g id="ripples"></g>
+      <g fill="var(--mtn-4)">
+        <path d="M0 420 V340 L14 300 L28 340 L22 340 L36 372 L28 372 L42 420 Z"/>
+        <path d="M30 420 L46 330 L62 420 Z"/>
+        <path d="M330 420 L350 316 L370 420 Z"/>
+        <path d="M360 420 L382 300 L404 420 Z"/>
+        <path d="M0 410 H400 V420 H0 Z"/>
+      </g>
+      <ellipse class="glow-tent" cx="314" cy="350" rx="26" ry="10" fill="#FFD27A" opacity=".5"/>
+      <path d="M300 352 L314 330 L328 352 Z" fill="var(--rust)"/>
+      <path d="M314 330 L310 352 H318 Z" fill="var(--mtn-4)"/>
+      <g id="shooting"></g>
+    </svg>
+    <div class="poster-title">
+      <small>the great outdoors presents</small>
+      <b>chloe</b>
+    </div>
+    <div class="poster-band"><span>est a rough day</span><span>still undefeated</span></div>
+  </div>
+  <p class="poster-hint hint">psst tap the sun or skip a stone on the lake</p>
+</div>
 
-    <div class="cup-wrap">
-      <div class="bubble" id="bubble">hi, i'm tea, chloes personal tea cup. let's study together</div>
-      <button id="cup" aria-label="Poke the teacup">
-        <svg viewBox="0 0 220 170" aria-hidden="true">
-          <g class="steam" fill="none" stroke="var(--ink-soft)" stroke-width="3" stroke-linecap="round" opacity=".8">
-            <path d="M88 30 C80 20 96 14 88 2"/>
-            <path d="M110 26 C102 16 118 10 110 -2"/>
-            <path d="M132 30 C124 20 140 14 132 2"/>
-          </g>
-          <g class="body">
-            <!-- handle -->
-            <path d="M172 72 C204 70 206 118 170 118" fill="none" stroke="#4B3A33" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M172 82 C190 82 192 108 170 108" fill="none" stroke="#4B3A33" stroke-width="3" stroke-linecap="round"/>
-            <!-- cup -->
-            <path d="M36 52 H184 C184 112 160 150 110 150 C60 150 36 112 36 52 Z" fill="var(--cup)" stroke="#4B3A33" stroke-width="3.5" stroke-linejoin="round"/>
-            <ellipse cx="110" cy="52" rx="74" ry="12" fill="#C99A72" stroke="#4B3A33" stroke-width="3"/>
-            <!-- little heart on the cup -->
-            <path d="M150 128 s-9 -5.5 -9 -11.5 a4.4 4.4 0 0 1 9 -2 a4.4 4.4 0 0 1 9 2 c0 6 -9 11.5 -9 11.5Z" fill="#F7A8B8" stroke="#4B3A33" stroke-width="2"/>
-            <path d="M50 74 C52 96 60 112 72 124" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-            <ellipse cx="70" cy="104" rx="13" ry="8" fill="#F7A8B8" opacity=".7"/>
-            <ellipse cx="150" cy="104" rx="13" ry="8" fill="#F7A8B8" opacity=".7"/>
-            <g class="open">
-              <ellipse cx="86" cy="90" rx="6" ry="7.5" fill="#4B3A33"/>
-              <ellipse cx="134" cy="90" rx="6" ry="7.5" fill="#4B3A33"/>
-              <circle cx="88.3" cy="87" r="2" fill="#fff"/>
-              <circle cx="136.3" cy="87" r="2" fill="#fff"/>
-            </g>
-            <g class="happy" fill="none" stroke="#4B3A33" stroke-width="3.5" stroke-linecap="round">
-              <path d="M78 92 Q86 82 94 92"/>
-              <path d="M126 92 Q134 82 142 92"/>
-            </g>
-            <path d="M102 104 Q110 112 118 104" fill="none" stroke="#4B3A33" stroke-width="3" stroke-linecap="round"/>
-          </g>
-        </svg>
-      </button>
-      <!-- a little library desk: books, a lamp and a plant -->
-      <svg class="desk" viewBox="0 0 400 110" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
-        <!-- lamp -->
-        <path d="M330 92 V40" stroke="#4B3A33" stroke-width="3" stroke-linecap="round"/>
-        <path d="M306 44 L330 18 L354 44 Z" fill="var(--sage)" stroke="#4B3A33" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M312 46 L300 92 H360 L348 46 Z" fill="var(--lamp)" opacity=".35"/>
-        <ellipse cx="330" cy="92" rx="18" ry="4" fill="#4B3A33"/>
-        <!-- book stack -->
-        <g stroke="#4B3A33" stroke-width="2.5" stroke-linejoin="round">
-          <rect x="30" y="76" width="86" height="16" rx="3" fill="var(--blue)"/>
-          <rect x="38" y="60" width="74" height="16" rx="3" fill="var(--pink)"/>
-          <rect x="34" y="44" width="80" height="16" rx="3" fill="var(--sage)"/>
+<div class="intro">
+  <p>hey honey bun, i made you a lil trail to walk today, its short its all downhill and theres good stuff at the end</p>
+  <p>theres patches to earn along the way so keep an eye out</p>
+</div>
+
+<main class="trail" id="trail">
+  <div class="progress" id="progress"></div>
+  <div class="hiker" id="hiker" aria-hidden="true">
+    <svg viewBox="0 0 14 14"><path d="M7 1 L12 11 H2 Z" fill="#FBF5E6"/></svg>
+  </div>
+
+  <article class="stop">
+    <span class="pin"></span>
+    <p class="label">trailhead</p>
+    <h2>ok today was a lot</h2>
+    <p>the laundry got wrecked and thats genuinely so annoying, youre allowed to be mad about it</p>
+    <p class="muted">sometimes the trail washes out and you take the long way around, thats all this is, a lil detour baby</p>
+    <div class="game">
+      <svg id="washer" viewBox="0 0 130 150" aria-hidden="true">
+        <rect x="8" y="8" width="114" height="134" rx="12" fill="#FBF5E6" stroke="#22332E" stroke-width="3"/>
+        <path d="M8 40 H122" stroke="#22332E" stroke-width="2.5"/>
+        <circle cx="26" cy="24" r="5" fill="var(--rust)"/><circle cx="42" cy="24" r="5" fill="var(--mustard)"/>
+        <rect x="76" y="19" width="34" height="10" rx="5" fill="#D9C9A5"/>
+        <circle cx="65" cy="92" r="38" fill="#CFE3EC" stroke="#22332E" stroke-width="3"/>
+        <g id="drum">
+          <path d="M45 98 c6 -14 20 -18 30 -8" fill="none" stroke="var(--rust)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M60 76 c10 4 16 14 12 26" fill="none" stroke="var(--forest)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M50 84 l8 -4" stroke="var(--pinkish)" stroke-width="7" stroke-linecap="round"/>
         </g>
-        <g stroke="#4B3A33" stroke-width="2" stroke-linecap="round">
-          <path d="M46 84 h20 M50 68 h16 M44 52 h22"/>
+        <g id="suds" fill="#FFFFFF" stroke="#22332E" stroke-width="1.5">
+          <circle cx="50" cy="66" r="7"/><circle cx="62" cy="60" r="9"/><circle cx="78" cy="66" r="7"/><circle cx="88" cy="58" r="5"/>
         </g>
-        <!-- tiny plant -->
-        <path d="M262 92 l-4 -18 h28 l-4 18 Z" fill="#D99A7A" stroke="#4B3A33" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M272 74 C266 62 254 60 248 64 C254 74 264 76 272 74 Z M272 74 C278 60 292 58 296 62 C290 74 280 76 272 74 Z" fill="var(--leaf)" stroke="#4B3A33" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- desk -->
-        <path d="M-5 92 H405 V110 H-5 Z" fill="var(--wood)" stroke="#4B3A33" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M20 100 h40 M140 102 h60 M300 100 h50" stroke="#4B3A33" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+        <circle cx="65" cy="92" r="38" fill="none" stroke="#FBF5E6" stroke-width="4" stroke-dasharray="20 200" opacity=".9"/>
       </svg>
+      <div class="game-msg" id="washMsg">wanna fix the laundry real quick</div>
+      <button class="toast-btn" id="washBtn">spin it</button>
     </div>
-    <p class="hint">(you can poke it)</p>
-  </header>
+    <div class="patch-row"><button class="patch" data-i="0" aria-label="earn a patch"></button><div class="patch-text"><b>???</b><span class="hint">tap to earn</span></div></div>
+  </article>
 
-  <section aria-labelledby="envTitle">
-    <h2 id="envTitle">little notes from me</h2>
-    <p class="lead">For when you need a tiny push. Tap the envelope.</p>
-    <div class="env-area">
-      <button id="env" aria-label="Open a note">
-        <svg viewBox="0 0 170 120" aria-hidden="true">
-          <rect x="8" y="14" width="154" height="98" rx="10" fill="var(--paper)" stroke="#4B3A33" stroke-width="3"/>
-          <path d="M10 22 L85 74 L160 22" fill="none" stroke="#4B3A33" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M12 108 L64 62 M158 108 L106 62" stroke="#4B3A33" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
-          <path d="M85 84 s-12 -7.5 -12 -15.5 a6 6 0 0 1 12 -2.8 a6 6 0 0 1 12 2.8 c0 8 -12 15.5 -12 15.5Z" fill="#F7A8B8" stroke="#4B3A33" stroke-width="2.5"/>
-          <path d="M126 8 l3 6 6 1 -4.5 4.3 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4.3 6 -1Z" fill="#FFDB8A" stroke="#4B3A33" stroke-width="2" stroke-linejoin="round"/>
+  <article class="stop">
+    <span class="pin"></span>
+    <p class="label">mile 1 · the overlook</p>
+    <h2>im so proud of you</h2>
+    <p>not just for today, for how you keep going and how hard you try and how youre still sweet to everyone even when stuff gets messy</p>
+    <div class="game">
+      <button id="hug" aria-label="press and hold for a hug">
+        <svg viewBox="0 0 96 96" aria-hidden="true">
+          <path d="M48 84 S8 60 8 32 A20 20 0 0 1 48 22 A20 20 0 0 1 88 32 C88 60 48 84 48 84 Z" fill="var(--rust)" stroke="#22332E" stroke-width="3"/>
+          <path d="M24 30 c2 -6 8 -10 14 -9" fill="none" stroke="#FBF5E6" stroke-width="4" stroke-linecap="round" opacity=".8"/>
         </svg>
       </button>
-      <div class="note empty" id="note" aria-live="polite">tap the envelope ↑</div>
+      <div class="meter"><i id="hugFill"></i></div>
+      <div class="game-msg" id="hugMsg">press and hold for a hug</div>
     </div>
-  </section>
+    <div class="patch-row"><button class="patch" data-i="1" aria-label="earn a patch"></button><div class="patch-text"><b>???</b><span class="hint">tap to earn</span></div></div>
+  </article>
 
-  <footer>
-    <span class="hand">i lavvvv you, chloe.</span>
-    you've got this, and you've got me.
-  </footer>
+  <article class="stop">
+    <span class="pin"></span>
+    <p class="label">mile 2 · field notes</p>
+    <h2>stuff i know for sure</h2>
+    <ul class="facts">
+      <li>
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 19 L9 7 L13 13 L15 10 L20 19 Z" fill="var(--forest)"/></svg>
+        <span>youve climbed way bigger mountains than this one, you can overcome all of it</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="5" fill="var(--mustard)"/><path d="M11 1v3M11 18v3M1 11h3M18 11h3M4 4l2 2M16 16l2 2M4 18l2-2M16 6l2-2" stroke="var(--mustard)" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>bad days dont last but you do</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 19s-8-5-8-10.5A4.3 4.3 0 0 1 11 6a4.3 4.3 0 0 1 8 2.5C19 14 11 19 11 19Z" fill="var(--rust)"/></svg>
+        <span>i love you, rough days good days all the days</span>
+      </li>
+    </ul>
+    <div class="patch-row"><button class="patch" data-i="2" aria-label="earn a patch"></button><div class="patch-text"><b>???</b><span class="hint">tap to earn</span></div></div>
+  </article>
+
+  <article class="stop">
+    <span class="pin"></span>
+    <p class="label">mile 2½ · stargazing break</p>
+    <h2>connect the stars</h2>
+    <p>tap the glowing star 🌟</p>
+    <div class="game sky-card">
+      <svg id="constellation" viewBox="0 0 300 210" aria-label="connect the stars game">
+        <g class="bg">
+          <circle cx="20" cy="30" r="1.2"/><circle cx="60" cy="180" r="1"/><circle cx="280" cy="20" r="1.4"/>
+          <circle cx="270" cy="170" r="1"/><circle cx="30" cy="110" r="1.1"/><circle cx="150" cy="15" r="1"/>
+          <circle cx="110" cy="195" r="1.2"/><circle cx="290" cy="110" r="1.1"/><circle cx="200" cy="195" r="1"/>
+        </g>
+        <g id="lines"></g>
+        <g id="starDots"></g>
+      </svg>
+      <div class="game-msg" id="starMsg">start with the glowy one</div>
+    </div>
+  </article>
+
+  <article class="stop">
+    <span class="pin"></span>
+    <p class="label">mile 3 · scenic viewpoint</p>
+    <h2>look whats coming up</h2>
+    <p>from up here you can see it, next friday, you and me</p>
+    <button class="ticket" id="ticket" aria-label="tear the ticket">
+      <div class="stub"><div><small>next</small><span>fri</span></div></div>
+      <div class="body"><b id="ticketTitle">admit two</b><span id="ticketSub">tap to tear the ticket hehe</span></div>
+    </button>
+    <div class="patch-row"><button class="patch" data-i="3" aria-label="earn a patch"></button><div class="patch-text"><b>???</b><span class="hint">tap to earn</span></div></div>
+  </article>
+
+  <article class="stop">
+    <span class="pin"></span>
+    <p class="label">the summit · basecamp</p>
+    <h2>and then our camping trip</h2>
+    <p>stars and a real fire and no laundry for miles, practice your marshmallow skills now pls</p>
+    <div class="toaster" id="toaster">
+      <svg viewBox="0 0 260 150" aria-hidden="true">
+        <g id="stick">
+          <path d="M250 40 L120 86" stroke="#8A5A3A" stroke-width="5" stroke-linecap="round"/>
+          <rect id="mallow" x="88" y="74" width="34" height="30" rx="9" fill="#FFFCF3" stroke="#22332E" stroke-width="2.5" transform="rotate(-20 105 89)"/>
+          <g class="mallow-fire">
+            <path d="M96 72 C90 62 98 54 100 46 C104 56 112 58 110 70 Z" fill="#FFB25E" stroke="#22332E" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M110 66 C108 58 114 54 116 48 C120 56 122 62 118 68 Z" fill="#FFE08A" stroke="#22332E" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+        </g>
+        <g transform="translate(66 104)">
+          <path class="camp-flame" d="M40 40 C14 40 10 22 20 10 C24 18 28 18 28 12 C28 2 36 -6 42 -14 C44 -2 54 2 56 12 C58 6 60 4 60 0 C70 12 70 30 62 36 C56 40 48 40 40 40 Z" fill="#FFB25E" stroke="#22332E" stroke-width="2.5" stroke-linejoin="round"/>
+          <path class="camp-flame b" d="M40 38 C28 38 26 28 30 22 C34 26 36 24 36 20 C38 14 42 10 44 6 C46 14 52 18 52 26 C52 34 48 38 40 38 Z" fill="#FFE08A"/>
+          <rect x="0" y="36" width="80" height="10" rx="5" fill="#A9774F" stroke="#22332E" stroke-width="2.5" transform="rotate(-8 40 41)"/>
+          <rect x="0" y="36" width="80" height="10" rx="5" fill="#A9774F" stroke="#22332E" stroke-width="2.5" transform="rotate(8 40 41)"/>
+        </g>
+      </svg>
+      <div id="toastMsg">raw and sad lol</div>
+      <button class="toast-btn" id="toastBtn">toast it</button>
+    </div>
+    <div class="patch-row"><button class="patch" data-i="4" aria-label="earn a patch"></button><div class="patch-text"><b>???</b><span class="hint">tap to earn</span></div></div>
+  </article>
 </main>
+
+<footer class="signoff">
+  <div class="sash" id="sash" aria-hidden="true"></div>
+  <p class="hint" id="sashMsg">0 of 5 patches</p>
+  <button id="signpost" aria-label="wiggle the sign">
+    <svg viewBox="0 0 220 150" aria-hidden="true">
+      <rect x="104" y="20" width="12" height="130" rx="2" fill="var(--forest)"/>
+      <path d="M30 28 H170 L190 44 L170 60 H30 Z" fill="var(--rust)"/>
+      <text x="104" y="49" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="17" fill="#FBF5E6">next friday →</text>
+      <path d="M190 72 H50 L30 88 L50 104 H190 Z" fill="var(--mustard)"/>
+      <text x="114" y="93" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="17" fill="#22332E">← camping trip</text>
+    </svg>
+  </button>
+  <h3>i love you chloe</h3>
+</footer>
+
+<button id="bunny" aria-label="a lil forest bunny">
+  <svg viewBox="0 0 70 80" aria-hidden="true">
+    <ellipse cx="24" cy="18" rx="7" ry="18" fill="#FBF5E6" stroke="#22332E" stroke-width="2.5" transform="rotate(-10 24 18)"/>
+    <ellipse cx="46" cy="18" rx="7" ry="18" fill="#FBF5E6" stroke="#22332E" stroke-width="2.5" transform="rotate(10 46 18)"/>
+    <ellipse cx="24" cy="20" rx="3" ry="11" fill="#E79A8C" transform="rotate(-10 24 20)"/>
+    <ellipse cx="46" cy="20" rx="3" ry="11" fill="#E79A8C" transform="rotate(10 46 20)"/>
+    <ellipse cx="35" cy="58" rx="30" ry="26" fill="#FBF5E6" stroke="#22332E" stroke-width="2.5"/>
+    <circle cx="25" cy="52" r="3.2" fill="#22332E"/><circle cx="45" cy="52" r="3.2" fill="#22332E"/>
+    <circle cx="26" cy="51" r="1" fill="#fff"/><circle cx="46" cy="51" r="1" fill="#fff"/>
+    <ellipse cx="18" cy="60" rx="5" ry="3" fill="#E79A8C" opacity=".7"/><ellipse cx="52" cy="60" rx="5" ry="3" fill="#E79A8C" opacity=".7"/>
+    <path d="M32 58 h6 l-3 3 Z" fill="#E79A8C"/>
+    <path d="M35 61 v3 M35 64 q-3 3 -6 1 M35 64 q3 3 6 1" fill="none" stroke="#22332E" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+</button>
+<div id="bunnySays" role="status"></div>
 
 <script>
 (function () {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const colors = ["#C8613A", "#E2A93B", "#2F5D50", "#E79A8C", "#7FB39E"];
 
-  function hearts(x, y, n, starry) {
-    if (reduced) n = Math.min(n, 3);
+  // little confetti burst of leaves and dots
+  function burst(el, n) {
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    if (reduced) n = Math.min(n, 4);
     for (let i = 0; i < n; i++) {
-      const h = document.createElement("span");
-      h.className = "heart" + (starry && i % 2 ? " star" : "");
-      h.style.left = x + "px";
-      h.style.top = y + "px";
-      h.style.setProperty("--dx", (Math.random() * 180 - 90) + "px");
-      h.style.setProperty("--dy", (-80 - Math.random() * 160) + "px");
-      h.style.setProperty("--r", (Math.random() * 80 - 40) + "deg");
-      h.style.setProperty("--s", (0.7 + Math.random() * 0.8).toFixed(2));
-      h.style.animationDelay = (i * 35) + "ms";
-      document.body.appendChild(h);
-      h.addEventListener("animationend", () => h.remove());
+      const b = document.createElement("span");
+      b.className = "bit " + (i % 3 === 0 ? "leaf" : i % 3 === 1 ? "dot" : "");
+      b.style.left = x + "px"; b.style.top = y + "px";
+      b.style.background = colors[i % colors.length];
+      b.style.setProperty("--dx", (Math.random() * 220 - 110) + "px");
+      b.style.setProperty("--dy", (Math.random() * -180 - 30) + "px");
+      b.style.setProperty("--r", (Math.random() * 540 - 270) + "deg");
+      b.style.animationDelay = (i * 18) + "ms";
+      document.body.appendChild(b);
+      b.addEventListener("animationend", () => b.remove());
     }
   }
-  function centerOf(el) {
-    const r = el.getBoundingClientRect();
-    return [r.left + r.width / 2, r.top + r.height / 2];
+
+  // ----- poster: sun toggles night, lake makes ripples -----
+  const NS = "http://www.w3.org/2000/svg";
+  const frame = document.getElementById("frame");
+  const scene = document.getElementById("scene");
+  function svgPoint(e) {
+    const pt = scene.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(scene.getScreenCTM().inverse());
+  }
+  document.getElementById("sun").addEventListener("click", () => {
+    frame.classList.toggle("night");
+    if (frame.classList.contains("night")) setTimeout(shootingStar, 900);
+  });
+  function shootingStar() {
+    if (!frame.classList.contains("night")) return;
+    const l = document.createElementNS(NS, "path");
+    const sx = 200 + Math.random() * 180, sy = 100 + Math.random() * 60;
+    l.setAttribute("d", `M${sx} ${sy} l-30 18`);
+    l.setAttribute("class", "shoot");
+    document.getElementById("shooting").appendChild(l);
+    l.addEventListener("animationend", () => l.remove());
+  }
+  scene.addEventListener("click", (e) => {
+    if (frame.classList.contains("night") && e.target.closest("#sun") == null && e.target.id !== "lake") shootingStar();
+  });
+  document.getElementById("lake").addEventListener("click", (e) => {
+    const p = svgPoint(e);
+    const g = document.getElementById("ripples");
+    for (let i = 0; i < 3; i++) {
+      const c = document.createElementNS(NS, "ellipse");
+      c.setAttribute("cx", p.x); c.setAttribute("cy", p.y);
+      c.setAttribute("rx", 14); c.setAttribute("ry", 4);
+      c.setAttribute("class", "ripple");
+      c.style.animationDelay = (i * 220) + "ms";
+      g.appendChild(c);
+      c.addEventListener("animationend", () => c.remove());
+    }
+  });
+
+  // ----- hiker follows your scroll -----
+  const trail = document.getElementById("trail");
+  const hiker = document.getElementById("hiker");
+  const progress = document.getElementById("progress");
+  function track() {
+    const r = trail.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (window.innerHeight * 0.55 - r.top) / r.height));
+    const y = p * (r.height - 28);
+    hiker.style.top = y + "px";
+    progress.style.height = y + "px";
+  }
+  window.addEventListener("scroll", track, { passive: true });
+  window.addEventListener("resize", track);
+  track();
+
+  // ----- patches -----
+  const patches = [
+    { name: "laundry day survivor", line: "rare patch, only the toughest get this one", color: "#E79A8C",
+      icon: '<path d="M26 22 h20 l6 6 -5 5 -3 -3 v18 h-16 v-18 l-3 3 -5 -5 Z" fill="#FBF5E6" stroke="#22332E" stroke-width="2.2" stroke-linejoin="round"/>' },
+    { name: "certified amazing", line: "officially verified by me", color: "#E2A93B",
+      icon: '<path d="M36 20 l4.5 9.5 10.5 1.3 -7.7 7.2 2 10.4 -9.3 -5.2 -9.3 5.2 2 -10.4 -7.7 -7.2 10.5 -1.3Z" fill="#FBF5E6" stroke="#22332E" stroke-width="2.2" stroke-linejoin="round"/>' },
+    { name: "mountain mover", line: "moves mountains, crushes bad days", color: "#7FB39E",
+      icon: '<path d="M18 48 L31 26 L38 37 L42 31 L54 48 Z" fill="#FBF5E6" stroke="#22332E" stroke-width="2.2" stroke-linejoin="round"/>' },
+    { name: "friday hype", line: "excitement levels: very high", color: "#C8613A",
+      icon: '<path d="M36 50 s-13 -8 -13 -16.5 a6.5 6.5 0 0 1 13 -3 a6.5 6.5 0 0 1 13 3 c0 8.5 -13 16.5 -13 16.5Z" fill="#FBF5E6" stroke="#22332E" stroke-width="2.2"/>' },
+    { name: "happy camper", line: "certified tent sharer", color: "#2F5D50",
+      icon: '<path d="M18 48 L36 22 L54 48 Z" fill="#FBF5E6" stroke="#22332E" stroke-width="2.2" stroke-linejoin="round"/><path d="M36 22 L32 48 H40 Z" fill="#22332E"/>' }
+  ];
+  function patchSvg(p) {
+    return `<svg viewBox="0 0 72 72"><g class="art"><circle cx="36" cy="36" r="32" fill="${p.color}"/><circle cx="36" cy="36" r="27" fill="none" stroke="#FBF5E6" stroke-width="1.6" stroke-dasharray="3 3"/>${p.icon}</g><circle class="ring" cx="36" cy="36" r="33" fill="none" stroke="var(--ink)" stroke-width="2.5"/></svg>`;
+  }
+  const sash = document.getElementById("sash");
+  const sashMsg = document.getElementById("sashMsg");
+  patches.forEach((p) => {
+    const s = document.createElement("span");
+    s.innerHTML = `<svg viewBox="0 0 72 72" style="opacity:0">${p.icon}</svg>`;
+    sash.appendChild(s);
+  });
+  let earned = 0;
+  document.querySelectorAll(".patch").forEach((btn) => {
+    const p = patches[+btn.dataset.i];
+    btn.innerHTML = patchSvg(p);
+    btn.addEventListener("click", () => {
+      if (btn.classList.contains("on")) { burst(btn, 6); return; }
+      btn.classList.add("on");
+      const t = btn.nextElementSibling;
+      t.querySelector("b").textContent = p.name;
+      t.querySelector(".hint").textContent = p.line;
+      const slot = sash.children[+btn.dataset.i];
+      slot.classList.add("on");
+      slot.style.background = p.color;
+      slot.querySelector("svg").style.opacity = 1;
+      earned++;
+      sashMsg.textContent = earned === patches.length
+        ? "all 5 patches omg, youre basically a park ranger now"
+        : earned + " of 5 patches";
+      burst(btn, 16);
+      if (earned === patches.length) setTimeout(() => burst(sash, 30), 300);
+    });
+  });
+
+  // ----- ticket tear -----
+  const ticket = document.getElementById("ticket");
+  ticket.addEventListener("click", () => {
+    const torn = ticket.classList.toggle("torn");
+    document.getElementById("ticketTitle").textContent = torn ? "its official" : "admit two";
+    document.getElementById("ticketSub").textContent = torn ? "see you friday, no take backs" : "tap to tear the ticket hehe";
+    if (torn) burst(ticket.querySelector(".stub"), 10);
+  });
+
+  // ----- marshmallow toaster -----
+  const toast = [
+    { fill: "#FFFCF3", msg: "raw and sad lol" },
+    { fill: "#F6E3BC", msg: "lil bit warm" },
+    { fill: "#EBC27F", msg: "ooo golden" },
+    { fill: "#D9954E", msg: "perfect ok stop stop stop" },
+    { fill: "#9C5E33", msg: "woahhhhh extra toastyyyy" },
+    { fill: "#3A2A22", msg: "ITS ON FIRE AHHHHH", burnt: true }
+  ];
+  let ti = 0;
+  const toaster = document.getElementById("toaster");
+  const mallow = document.getElementById("mallow");
+  const toastMsg = document.getElementById("toastMsg");
+  const toastBtn = document.getElementById("toastBtn");
+  toastBtn.addEventListener("click", () => {
+    ti = (ti + 1) % (toast.length + 1);
+    toaster.classList.remove("tap"); void toaster.offsetWidth; toaster.classList.add("tap");
+    if (ti === toast.length) {
+      ti = 0;
+      toastMsg.textContent = "ok new marshmallow, try again";
+      toastBtn.textContent = "toast it";
+    } else {
+      toastMsg.textContent = toast[ti].msg;
+      toastBtn.textContent = toast[ti].burnt ? "get a new one" : "keep toasting";
+      if (ti === 3) burst(mallow, 12);
+    }
+    mallow.setAttribute("fill", toast[ti].fill);
+    toaster.classList.toggle("burnt", !!toast[ti].burnt && ti !== 0);
+  });
+
+  // ----- fix the laundry -----
+  const washSteps = [
+    "ok its spinning",
+    "uh oh a sock escaped",
+    "spin harder",
+    "almost there i can feel it",
+    "all clean and fluffy now, see, fixed"
+  ];
+  let wi = 0;
+  const washer = document.getElementById("washer");
+  const washMsg = document.getElementById("washMsg");
+  const washBtn = document.getElementById("washBtn");
+  washBtn.addEventListener("click", () => {
+    if (wi === washSteps.length) {
+      wi = 0;
+      washer.classList.remove("clean");
+      washMsg.textContent = "wanna fix the laundry real quick";
+      washBtn.textContent = "spin it";
+      return;
+    }
+    washer.classList.remove("shake"); void washer.offsetWidth; washer.classList.add("shake");
+    washMsg.textContent = washSteps[wi];
+    if (wi === 1) burst(washer, 6);
+    wi++;
+    if (wi === washSteps.length) {
+      washer.classList.add("clean");
+      washBtn.textContent = "do it again lol";
+      setTimeout(() => burst(washer, 18), 500);
+    } else {
+      washBtn.textContent = "spin again";
+    }
+  });
+
+  // ----- hold for a hug -----
+  const hug = document.getElementById("hug");
+  const hugSvg = hug.querySelector("svg");
+  const hugFill = document.getElementById("hugFill");
+  const hugMsg = document.getElementById("hugMsg");
+  const hugLevels = [
+    [0, "press and hold for a hug"],
+    [1, "lil hug"],
+    [30, "ok bigger hug"],
+    [60, "bear hug"],
+    [85, "squeezinggg"],
+    [100, "max hug achieved, never letting go"]
+  ];
+  let hugVal = 0, holding = false, maxed = false, last = 0;
+  function hugLoop(t) {
+    const dt = last ? (t - last) / 1000 : 0;
+    last = t;
+    if (holding && !maxed) hugVal = Math.min(100, hugVal + dt * 30);
+    else if (!holding && !maxed) hugVal = Math.max(0, hugVal - dt * 25);
+    hugFill.style.width = hugVal + "%";
+    hugSvg.style.transform = "scale(" + (1 + hugVal / 400) + ")";
+    let msg = hugLevels[0][1];
+    for (const [v, m] of hugLevels) if (hugVal >= v) msg = m;
+    if (!holding && hugVal > 0 && !maxed) msg = "noo come back";
+    hugMsg.textContent = msg;
+    if (hugVal >= 100 && !maxed) { maxed = true; burst(hug, 24); }
+    if (holding || (hugVal > 0 && !maxed)) requestAnimationFrame(hugLoop);
+    else last = 0;
+  }
+  function hugStart(e) {
+    e.preventDefault();
+    if (maxed) { burst(hug, 8); return; }
+    if (!holding) { holding = true; last = 0; requestAnimationFrame(hugLoop); }
+  }
+  function hugEnd() { holding = false; }
+  hug.addEventListener("pointerdown", hugStart);
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => hug.addEventListener(ev, hugEnd));
+  hug.addEventListener("contextmenu", (e) => e.preventDefault());
+  hug.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) hugStart(e); });
+  hug.addEventListener("keyup", hugEnd);
+
+  // ----- connect the stars (it makes a heart) -----
+  const pts = [[150,62],[182,34],[222,36],[248,70],[236,112],[196,150],[150,186],[104,150],[64,112],[52,70],[78,36],[118,34]];
+  const dots = document.getElementById("starDots");
+  const lines = document.getElementById("lines");
+  const constellation = document.getElementById("constellation");
+  const starMsg = document.getElementById("starMsg");
+  const starLines = ["ooo", "keep going", "youre so good at this", "almost", "is it a bear", "no wait", "i think its", "hmm", "omg"];
+  let si = 0;
+  pts.forEach(([x, y], i) => {
+    const g = document.createElementNS(NS, "g");
+    g.innerHTML = `<circle class="hit" cx="${x}" cy="${y}" r="16"/><circle class="s${i === 0 ? " next" : ""}" cx="${x}" cy="${y}" r="4"/>`;
+    g.addEventListener("click", () => tapStar(i));
+    dots.appendChild(g);
+  });
+  function drawLine(a, b) {
+    const l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", pts[a][0]); l.setAttribute("y1", pts[a][1]);
+    l.setAttribute("x2", pts[b][0]); l.setAttribute("y2", pts[b][1]);
+    lines.appendChild(l);
+  }
+  function tapStar(i) {
+    if (constellation.classList.contains("complete")) {
+      lines.innerHTML = ""; constellation.classList.remove("complete"); si = 0;
+      dots.querySelectorAll(".s").forEach((s, k) => { s.setAttribute("class", "s" + (k === 0 ? " next" : "")); });
+      starMsg.textContent = "start with the glowy one";
+      return;
+    }
+    if (i !== si) { starMsg.textContent = "nope the glowy one hehe"; return; }
+    const stars = dots.querySelectorAll(".s");
+    stars[i].setAttribute("class", "s done");
+    if (i > 0) drawLine(i - 1, i);
+    si++;
+    if (si === pts.length) {
+      drawLine(pts.length - 1, 0);
+      constellation.classList.add("complete");
+      starMsg.textContent = "the chloe constellation, visible every night, i checked";
+      burst(constellation, 24);
+    } else {
+      stars[si].setAttribute("class", "s next");
+      starMsg.textContent = i === 0 ? "nice, now the next glowy one" : starLines[(i - 1) % starLines.length];
+    }
   }
 
-  // ----- Teacup -----
-  const cup = document.getElementById("cup");
-  const bubble = document.getElementById("bubble");
-  const sips = [
-    "hehe. ok, back to studying",
-    "you're doing so good",
-    "i lavvvv you",
-    "one page at a time",
-    "someone next to you keeps looking over. just saying",
-    "you're smarter than you give yourself credit for",
-    "deep breath. you've got this",
-    "ok i'll be quiet now. it's a library"
+  // ----- forest bunny who pops up sometimes -----
+  const bunny = document.getElementById("bunny");
+  const bunnySays = document.getElementById("bunnySays");
+  const bunnyLines = [
+    "hi chloe its me a forest bunny, youre doing great",
+    "the squirrels told me about the laundry, we are all furious",
+    "i heard about the camping trip, can i come",
+    "you have very good vibes for a human",
+    "ok bye i have carrots to attend to",
+    "fun fact bunnies also think youre amazing"
   ];
-  let si = 0;
-  cup.addEventListener("click", () => {
-    cup.classList.remove("wiggle");
-    void cup.offsetWidth;
-    cup.classList.add("wiggle");
-    bubble.textContent = sips[si % sips.length];
-    si++;
-    bubble.classList.add("pop");
-    setTimeout(() => bubble.classList.remove("pop"), 250);
-    const [x, y] = centerOf(cup);
-    hearts(x, y - 30, 6, true);
+  let bi = 0, bunnyTimer = 0;
+  function peek() {
+    bunny.classList.remove("bye");
+    bunny.classList.add("peek");
+    bunnyTimer = setTimeout(hide, 6000);
+  }
+  function hide() {
+    clearTimeout(bunnyTimer);
+    bunny.classList.remove("peek");
+    bunny.classList.add("bye");
+    bunnySays.classList.remove("on");
+    bunnyTimer = setTimeout(peek, 15000 + Math.random() * 15000);
+  }
+  bunny.addEventListener("click", () => {
+    clearTimeout(bunnyTimer);
+    bunnySays.textContent = bunnyLines[bi % bunnyLines.length];
+    bi++;
+    bunnySays.classList.add("on");
+    burst(bunny, 6);
+    bunnyTimer = setTimeout(hide, 3200);
   });
-  cup.addEventListener("animationend", (e) => {
-    if (e.animationName === "wiggle") cup.classList.remove("wiggle");
-  });
+  bunnyTimer = setTimeout(peek, 9000);
 
-  // ----- Envelope notes -----
-  const notes = [
-    "i lavvvv you",
-    "You're so much more capable than you think",
-    "I like studying with you more than I like studying alone",
-    "I care about you a lot, and I always will",
-    "Your so amazingggg",
-    "I'm so proud of you for trying this hard",
-    "You look really cute when you're concentrating",
-    "I believe in you, always",
-    "Thank you for letting me sit next to you",
-    "You make even the library feel cozy"
-  ];
-  let pool = [];
-  const env = document.getElementById("env");
-  const note = document.getElementById("note");
-  env.addEventListener("click", () => {
-    if (!pool.length) pool = notes.slice().sort(() => Math.random() - 0.5);
-    note.textContent = pool.pop();
-    note.classList.remove("empty", "show");
-    void note.offsetWidth;
-    note.classList.add("show");
-    const [x, y] = centerOf(env);
-    hearts(x, y - 40, 4);
+  // ----- signpost wobble -----
+  const sign = document.getElementById("signpost");
+  sign.addEventListener("click", () => {
+    sign.classList.remove("wob"); void sign.offsetWidth; sign.classList.add("wob");
+    burst(sign, 8);
   });
 })();
 </script>
