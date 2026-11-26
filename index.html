@@ -3,434 +3,466 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBE4E6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2A1B22" media="(prefers-color-scheme: dark)">
-<title>for chloe</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FCEFD8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2E1E26" media="(prefers-color-scheme: dark)">
+<title>for chloe 🍂</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <!--
   ============================================================
-  easy edits
-  - her name / your name:  search for  data-name
-  - the letter itself:     the <div class="letter-body"> paragraphs
-  - start date:            search for  const START
-  - little reasons:        search for  const reasons = [
-  - colors:                the --variables at the top of <style>
+  EASY EDITS
+  - The letter:      search for  <article class="letter"
+                     each <p> is one paragraph; change the words freely.
+  - Your signature:  search for  class="sign"
+  - Mochi lines:     search for  const lines = [
+  - Hug popup text:  search for  id="overlay"
+  - Colors:          the --variables at the top of <style>
   ============================================================
 -->
 <style>
   :root {
-    --bg: #FBE4E6;
-    --bg-2: #F7D3D8;
-    --paper: #FFF9F2;
-    --paper-line: #F1D9D9;
-    --ink: #4A2A33;
-    --ink-soft: #8A6670;
-    --rose: #E0607E;
-    --rose-deep: #B83E5C;
-    --blush: #F4A9B8;
-    --env: #F2B8C2;
-    --env-dark: #E697A6;
-    --gold: #E2A93B;
-    --shadow: rgba(120, 40, 60, 0.18);
+    --bg: #FCEFD8;
+    --dot: #F4DDB6;
+    --ink: #5A3A2E;
+    --ink-soft: #8C6A5A;
+    --maple: #E8733A;
+    --cranberry: #B8424E;
+    --gold: #F2B84B;
+    --blush: #FFB3A7;
+    --paper: #FFFCF4;
+    --rule: #EED9C4;
+    --margin: #F2A7A0;
+    --mochi: #FFF1EC;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #2A1B22; --bg-2: #3A2430; --paper: #FFF6EE; --paper-line: #F0D6D6;
-      --ink: #4A2A33; --ink-soft: #8A6670; --rose: #F07A96; --rose-deep: #C94F6D;
-      --blush: #F4A9B8; --env: #C9798A; --env-dark: #A85F70; --shadow: rgba(0,0,0,0.45);
+      --bg: #2E1E26; --dot: #3A2731; --ink: #FBEADF; --ink-soft: #D4B8AA;
+      --maple: #F08A50; --cranberry: #E0707A; --gold: #F5C665; --blush: #F29C90;
+      --paper: #3D2A33; --rule: #533A45; --margin: #8A4A55; --mochi: #FFE9E2;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #2A1B22; --bg-2: #3A2430; --paper: #FFF6EE; --paper-line: #F0D6D6;
-    --ink: #4A2A33; --ink-soft: #8A6670; --rose: #F07A96; --rose-deep: #C94F6D;
-    --blush: #F4A9B8; --env: #C9798A; --env-dark: #A85F70; --shadow: rgba(0,0,0,0.45);
+    --bg: #2E1E26; --dot: #3A2731; --ink: #FBEADF; --ink-soft: #D4B8AA;
+    --maple: #F08A50; --cranberry: #E0707A; --gold: #F5C665; --blush: #F29C90;
+    --paper: #3D2A33; --rule: #533A45; --margin: #8A4A55; --mochi: #FFE9E2;
   }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    background: radial-gradient(circle at 20% 10%, var(--bg-2), transparent 55%),
-                radial-gradient(circle at 85% 90%, var(--bg-2), transparent 50%),
-                var(--bg);
-    color: var(--ink);
-    font-family: "Work Sans", system-ui, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 48px 16px 64px;
-  }
-
-  /* floating hearts in the background */
-  .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-  .hearts span {
-    position: absolute; bottom: -40px;
-    color: var(--blush); opacity: .55;
-    animation: floatUp linear infinite;
-    user-select: none;
-  }
-  @keyframes floatUp {
-    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-    10%  { opacity: .6; }
-    100% { transform: translateY(-110vh) translateX(var(--drift, 20px)) rotate(var(--spin, 25deg)); opacity: 0; }
-  }
-
-  header { text-align: center; position: relative; z-index: 1; margin-bottom: 28px; }
-  .kicker {
-    font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--rose-deep);
     margin: 0;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 2px, transparent 2.5px);
+    background-size: 26px 26px;
+    color: var(--ink);
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
   }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kicker { color: var(--blush); } }
-  :root[data-theme="dark"] .kicker { color: var(--blush); }
-  h1 {
-    font-family: "Fraunces", serif; font-weight: 700;
-    font-size: clamp(2.2rem, 7vw, 3.6rem);
-    margin: 4px 0 0; color: var(--rose);
-    letter-spacing: -0.01em;
+  main {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 28px 22px 56px;
+    padding-left: max(22px, env(safe-area-inset-left, 0px));
+    padding-right: max(22px, env(safe-area-inset-right, 0px));
   }
+  button {
+    font: inherit; color: inherit; border: 0; background: none; padding: 0;
+    cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  }
+  button:focus-visible { outline: 3px dashed var(--maple); outline-offset: 4px; border-radius: 18px; }
+  .hand { font-family: "Gaegu", "Chalkboard SE", "Comic Sans MS", cursive; }
+
+  /* ---------- hero ---------- */
+  .hero { text-align: center; padding-top: 8px; }
+  .stamp {
+    display: inline-block;
+    border: 2.5px solid var(--cranberry);
+    color: var(--cranberry);
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-weight: 800; font-size: 14px;
+    transform: rotate(-3deg);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: "Gaegu", "Chalkboard SE", cursive;
+    font-weight: 700;
+    font-size: clamp(44px, 13vw, 58px);
+    line-height: 0.95;
+    margin: 0 0 8px;
+    letter-spacing: -0.5px;
+  }
+  .hero p.sub { margin: 0 auto; color: var(--ink-soft); max-width: 30ch; }
+
+  .mochi-wrap { margin: 24px auto 0; }
+  .bubble {
+    position: relative;
+    max-width: 260px;
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    border-radius: 22px;
+    padding: 10px 16px;
+    font-family: "Gaegu", "Chalkboard SE", cursive;
+    font-size: 22px; line-height: 1.1;
+    min-height: 58px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    transition: transform .25s cubic-bezier(.3,1.6,.5,1);
+  }
+  .bubble::after {
+    content: ""; position: absolute; left: 50%; bottom: -11px; width: 18px; height: 18px;
+    background: var(--paper); border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .bubble.pop { transform: scale(1.06) rotate(-1.5deg); }
+  #mochi { display: block; width: 170px; margin: 0 auto; }
+  #mochi svg { width: 100%; height: auto; overflow: visible; display: block; }
+  #mochi .body { transform-origin: 50% 100%; transform-box: fill-box; animation: idle 3.2s ease-in-out infinite; }
+  #mochi.squish .body { animation: squish .55s cubic-bezier(.3,1.5,.5,1); }
+  #mochi .happy { opacity: 0; }
+  #mochi.squish .happy { opacity: 1; }
+  #mochi.squish .open { opacity: 0; }
+  @keyframes idle { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.025,.975); } }
+  @keyframes squish {
+    0% { transform: scale(1,1); } 30% { transform: scale(1.18,.8); }
+    60% { transform: scale(.94,1.08); } 100% { transform: scale(1,1); }
+  }
+  .hint { text-align: center; color: var(--ink-soft); font-size: 14px; margin: 8px 0 0; }
 
   /* ---------- envelope ---------- */
-  .stage { position: relative; z-index: 1; width: 100%; max-width: 560px; }
-  .envelope-wrap {
-    display: flex; flex-direction: column; align-items: center;
-    transition: opacity .5s ease, transform .5s ease;
+  .envelope-area { margin-top: 56px; text-align: center; }
+  .envelope-area h2 {
+    font-family: "Gaegu", "Chalkboard SE", cursive; font-size: 34px; line-height: 1;
+    margin: 0 0 18px; font-weight: 700;
   }
-  .envelope-wrap.gone { opacity: 0; transform: translateY(30px) scale(.95); pointer-events: none; position: absolute; inset: 0 0 auto 0; }
-  .envelope {
-    position: relative; width: min(340px, 86vw); aspect-ratio: 3 / 2;
-    background: var(--env); border-radius: 10px;
-    box-shadow: 0 18px 40px var(--shadow);
-    cursor: pointer; border: none; padding: 0;
-    animation: bob 3s ease-in-out infinite;
-  }
-  .envelope:focus-visible { outline: 3px solid var(--rose); outline-offset: 6px; }
-  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
-  .envelope::before, .envelope::after {
-    content: ""; position: absolute; bottom: 0; width: 0; height: 0;
-  }
-  /* side folds */
-  .envelope::before {
-    left: 0; border-left: calc(min(340px, 86vw) / 2) solid var(--env-dark);
-    border-top: calc(min(340px, 86vw) / 3) solid transparent;
-    border-bottom: calc(min(340px, 86vw) / 3) solid transparent;
-    top: 0; border-radius: 10px 0 0 10px; opacity: .55;
-  }
-  .envelope::after {
-    right: 0; border-right: calc(min(340px, 86vw) / 2) solid var(--env-dark);
-    border-top: calc(min(340px, 86vw) / 3) solid transparent;
-    border-bottom: calc(min(340px, 86vw) / 3) solid transparent;
-    top: 0; border-radius: 0 10px 10px 0; opacity: .55;
-  }
-  .flap {
-    position: absolute; top: 0; left: 0; right: 0; height: 60%;
-    background: var(--env-dark);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    border-radius: 10px 10px 0 0;
-    transform-origin: top;
-    transition: transform .6s ease;
-    z-index: 2;
-  }
-  .envelope.open .flap { transform: rotateX(180deg); }
-  .seal {
-    position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
-    width: 58px; height: 58px; border-radius: 50%;
-    background: var(--rose-deep); color: #fff;
-    display: grid; place-items: center; font-size: 1.6rem;
-    box-shadow: 0 4px 10px var(--shadow), inset 0 -3px 0 rgba(0,0,0,.15);
-    z-index: 3; transition: transform .4s ease, opacity .4s ease;
-  }
-  .envelope.open .seal { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-  .to-line {
-    position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
-    font-family: "Caveat", cursive; font-size: 1.35rem; color: #fff; z-index: 3;
-    text-shadow: 0 1px 2px rgba(0,0,0,.15);
-  }
-  .hint {
-    margin-top: 26px; font-family: "Caveat", cursive; font-size: 1.4rem;
-    color: var(--ink-soft); animation: pulse 2s ease-in-out infinite;
-  }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hint { color: var(--blush); } }
-  :root[data-theme="dark"] .hint { color: var(--blush); }
-  @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  #envelope { width: 100%; max-width: 330px; display: block; margin: 0 auto; transition: transform .2s; }
+  #envelope:active { transform: scale(.97) rotate(-1deg); }
+  #envelope svg { width: 100%; height: auto; display: block; overflow: visible; }
+  #envelope .flap { transform-origin: 50% 0; transform-box: fill-box; transition: transform .6s cubic-bezier(.5,0,.3,1); }
+  #envelope.opened .flap { transform: scaleY(-1); }
+  #envelope.opened .seal { opacity: 0; transition: opacity .2s; }
+  #envelope .wiggle { animation: wiggle 2.8s ease-in-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+  @keyframes wiggle { 0%,85%,100% { transform: rotate(0); } 90% { transform: rotate(-3deg); } 95% { transform: rotate(3deg); } }
+  .tap { margin: 12px 0 0; color: var(--ink-soft); font-size: 15px; }
 
   /* ---------- letter ---------- */
   .letter {
+    margin-top: 28px;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(90deg, transparent 30px, var(--margin) 30px, var(--margin) 32px, transparent 32px),
+      repeating-linear-gradient(transparent 0 33px, var(--rule) 33px 35px);
+    background-position: 0 0, 0 22px;
+    border: 2.5px solid var(--ink);
+    border-radius: 6px 6px 26px 6px;
+    padding: 26px 20px 30px 44px;
+    box-shadow: 6px 7px 0 var(--blush);
+    font-family: "Gaegu", "Chalkboard SE", cursive;
+    font-size: 23px;
+    line-height: 35px;
     position: relative;
-    background: var(--paper);
-    background-image: repeating-linear-gradient(
-      to bottom, transparent 0, transparent 35px, var(--paper-line) 35px, var(--paper-line) 36px);
-    background-position: 0 18px;
-    border-radius: 6px;
-    padding: 44px 34px 40px 48px;
-    box-shadow: 0 24px 50px var(--shadow);
-    color: var(--ink);
-    opacity: 0; transform: translateY(40px) rotate(-1.5deg);
-    transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1.2);
-    display: none;
   }
-  .letter.show { display: block; }
-  .letter.in { opacity: 1; transform: translateY(0) rotate(-0.6deg); }
-  /* margin line */
-  .letter::before {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 30px;
-    width: 2px; background: var(--blush); opacity: .7;
+  .letter[hidden] { display: none; }
+  .letter.show { animation: unfold .8s cubic-bezier(.3,1.3,.5,1); }
+  @keyframes unfold {
+    0% { transform: translateY(-50px) scaleY(.3); opacity: 0; transform-origin: top; }
+    100% { transform: translateY(0) scaleY(1); opacity: 1; transform-origin: top; }
   }
-  /* washi tape */
-  .tape {
-    position: absolute; top: -14px; width: 110px; height: 30px;
-    background: color-mix(in srgb, var(--blush) 70%, transparent);
-    border-left: 2px dashed rgba(255,255,255,.6); border-right: 2px dashed rgba(255,255,255,.6);
-  }
-  .tape.l { left: 18px; transform: rotate(-8deg); }
-  .tape.r { right: 18px; transform: rotate(7deg); }
-
-  .date { font-family: "Caveat", cursive; font-size: 1.3rem; color: var(--ink-soft); text-align: right; margin: 0 0 6px; }
-  .greeting { font-family: "Caveat", cursive; font-size: 2.3rem; color: var(--rose-deep); margin: 0 0 8px; line-height: 1.1; }
-  .letter-body p {
-    font-family: "Caveat", cursive; font-size: 1.45rem; line-height: 36px;
-    margin: 0 0 36px;
-  }
-  .letter-body p:last-child { margin-bottom: 0; }
-  .closing { font-family: "Caveat", cursive; font-size: 1.5rem; margin: 36px 0 0; line-height: 36px; }
-  .signature { font-family: "Caveat", cursive; font-weight: 700; font-size: 2.2rem; color: var(--rose-deep); margin: 0; line-height: 1.2; }
-  .ps { font-family: "Caveat", cursive; font-size: 1.3rem; color: var(--ink-soft); margin: 28px 0 0; line-height: 36px; }
-  .doodle { position: absolute; right: 26px; bottom: 26px; font-size: 2.2rem; transform: rotate(12deg); }
-
-  /* ---------- below the letter ---------- */
-  .extras { margin-top: 40px; display: grid; gap: 18px; opacity: 0; transition: opacity .8s ease .4s; }
-  .extras.in { opacity: 1; }
-  .card {
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    border-radius: 18px; padding: 22px 22px;
-    box-shadow: 0 10px 26px var(--shadow);
-    text-align: center; color: var(--ink);
-  }
-  .card h2 { font-family: "Fraunces", serif; font-weight: 700; font-size: 1.15rem; margin: 0 0 12px; color: var(--rose-deep); }
-  .counter { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-  .counter div { min-width: 64px; }
-  .counter b { display: block; font-family: "Fraunces", serif; font-size: 1.9rem; color: var(--rose); font-variant-numeric: tabular-nums; }
-  .counter small { font-size: .78rem; color: var(--ink-soft); text-transform: lowercase; letter-spacing: .04em; }
-
-  .reason {
-    font-family: "Caveat", cursive; font-size: 1.6rem; min-height: 2.6em;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 0 12px; transition: opacity .25s ease;
-  }
-  button.pill {
-    font-family: "Work Sans", sans-serif; font-weight: 500; font-size: .95rem;
-    background: var(--rose); color: #fff; border: none; border-radius: 999px;
-    padding: 10px 20px; cursor: pointer;
-    box-shadow: 0 4px 0 var(--rose-deep);
-    transition: transform .1s ease, box-shadow .1s ease;
-  }
-  button.pill:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--rose-deep); }
-  button.pill:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-
-  .reread { background: none; border: none; color: var(--ink-soft); font-family: "Caveat", cursive; font-size: 1.3rem; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; margin-top: 4px; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reread { color: var(--blush); } }
-  :root[data-theme="dark"] .reread { color: var(--blush); }
-
-  .burst { position: fixed; pointer-events: none; z-index: 10; font-size: 1.4rem; animation: burst 1.1s ease-out forwards; }
-  @keyframes burst {
-    0% { transform: translate(0,0) scale(.4); opacity: 1; }
-    100% { transform: translate(var(--x), var(--y)) scale(1.1) rotate(var(--r)); opacity: 0; }
+  .letter p { margin: 0 0 35px; }
+  .letter .greet { font-size: 30px; font-weight: 700; }
+  .letter .sign { margin: 0; text-align: right; }
+  .letter .sign strong { font-size: 28px; display: block; }
+  .letter .pin {
+    position: absolute; top: -18px; right: 22px; width: 54px; transform: rotate(18deg);
   }
 
-  footer { position: relative; z-index: 1; margin-top: 48px; font-family: "Caveat", cursive; font-size: 1.2rem; color: var(--ink-soft); text-align: center; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) footer { color: var(--blush); } }
-  :root[data-theme="dark"] footer { color: var(--blush); }
-
-  @media (max-width: 480px) {
-    .letter { padding: 38px 20px 34px 40px; }
-    .letter::before { left: 24px; }
-    .letter-body p { font-size: 1.3rem; }
+  /* ---------- hug ---------- */
+  .hug { text-align: center; margin-top: 56px; }
+  #hugBtn {
+    width: 100%;
+    background: var(--maple);
+    color: #3D1F12;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 20px 24px;
+    font-family: "Gaegu", "Chalkboard SE", cursive; font-size: 32px; font-weight: 700; line-height: 1;
+    box-shadow: 0 6px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
   }
+  #hugBtn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--ink); }
+  footer { text-align: center; margin-top: 40px; color: var(--ink-soft); }
+  footer .hand { font-size: 26px; color: var(--ink); display: block; line-height: 1.1; margin-bottom: 4px; }
+
+  #overlay {
+    position: fixed; inset: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    display: grid; place-items: center; text-align: center;
+    padding: calc(24px + env(safe-area-inset-top, 0px)) 28px calc(24px + env(safe-area-inset-bottom, 0px));
+    opacity: 0; pointer-events: none; transition: opacity .35s;
+  }
+  #overlay.on { opacity: 1; pointer-events: auto; }
+  #overlay .big-heart { width: 150px; margin: 0 auto 14px; animation: beat 1.1s ease-in-out infinite; }
+  #overlay h3 { font-family: "Gaegu", "Chalkboard SE", cursive; font-size: 44px; line-height: 1; margin: 0 0 10px; }
+  #overlay p { margin: 0 auto 10px; max-width: 28ch; color: var(--ink-soft); }
+  #overlay small { display: block; margin-top: 26px; color: var(--ink-soft); font-size: 14px; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(.98); } 45% { transform: scale(1.08); } }
+
+  /* floating hearts + falling leaves */
+  .fx { position: fixed; z-index: 60; width: 26px; height: 24px; pointer-events: none; background: center/contain no-repeat; }
+  .fx.heart {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M13 22.5S1.5 15.4 1.5 7.6A5.8 5.8 0 0 1 13 5a5.8 5.8 0 0 1 11.5 2.6C24.5 15.4 13 22.5 13 22.5Z' fill='%23FF8F8F' stroke='%235A3A2E' stroke-width='1.6'/%3E%3C/svg%3E");
+    animation: floatUp 1.3s cubic-bezier(.2,.7,.4,1) forwards;
+  }
+  .fx.leaf { width: 28px; height: 28px; animation: fall var(--t) linear forwards; }
+  .fx.leaf.a { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2l2.6 5.4 4.6-2-1 5.2 5.3.5-3.6 4 2.6 3.5-5.6-.4.4 5L14 20l-5.3 3.2.4-5-5.6.4 2.6-3.5-3.6-4 5.3-.5-1-5.2 4.6 2Z' fill='%23E8733A' stroke='%235A3A2E' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M14 12v14' stroke='%235A3A2E' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .fx.leaf.b { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2l2.6 5.4 4.6-2-1 5.2 5.3.5-3.6 4 2.6 3.5-5.6-.4.4 5L14 20l-5.3 3.2.4-5-5.6.4 2.6-3.5-3.6-4 5.3-.5-1-5.2 4.6 2Z' fill='%23F2B84B' stroke='%235A3A2E' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M14 12v14' stroke='%235A3A2E' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .fx.leaf.c { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2l2.6 5.4 4.6-2-1 5.2 5.3.5-3.6 4 2.6 3.5-5.6-.4.4 5L14 20l-5.3 3.2.4-5-5.6.4 2.6-3.5-3.6-4 5.3-.5-1-5.2 4.6 2Z' fill='%23B8424E' stroke='%235A3A2E' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M14 12v14' stroke='%235A3A2E' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  @keyframes floatUp {
+    0% { transform: translate(-50%,-50%) scale(.4) rotate(0); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s)) rotate(var(--r)); opacity: 0; }
+  }
+  @keyframes fall {
+    0% { transform: translate(0, -40px) rotate(0); opacity: 0; }
+    10% { opacity: 1; }
+    25% { transform: translate(var(--sw), 22vh) rotate(calc(var(--r) * .3)); }
+    50% { transform: translate(calc(var(--sw) * -1), 48vh) rotate(calc(var(--r) * .6)); }
+    75% { transform: translate(var(--sw), 74vh) rotate(calc(var(--r) * .85)); }
+    100% { transform: translate(0, 105vh) rotate(var(--r)); opacity: .9; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .envelope, .hint, .hearts span { animation: none; }
-    .hearts { display: none; }
+    #mochi .body, #overlay .big-heart, #envelope .wiggle { animation: none !important; }
+    .letter.show { animation: none; }
   }
 </style>
 </head>
 <body>
+<main>
 
-<div class="hearts" aria-hidden="true"></div>
+  <header class="hero">
+    <span class="stamp">nov 26 · two months</span>
+    <h1>happy thanksgiving, chloe</h1>
+    <p class="sub">And happy two months. Two good reasons to say thank you today.</p>
 
-<header>
-  <p class="kicker">happy one month</p>
-  <h1 data-name="her">chloe ♡</h1>
-</header>
+    <div class="mochi-wrap">
+      <div class="bubble" id="bubble">i'm thankful for you, chloe.</div>
+      <button id="mochi" aria-label="Squish the mochi">
+        <svg viewBox="0 0 220 180" aria-hidden="true">
+          <ellipse cx="110" cy="172" rx="80" ry="7" fill="currentColor" opacity=".12"/>
+          <g class="body">
+            <path d="M20 165 C10 100 55 42 110 42 C165 42 210 100 200 165 Z" fill="var(--mochi)" stroke="#5A3A2E" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- maple leaf on top -->
+            <g transform="translate(96 4) rotate(12 14 14)">
+              <path d="M14 2l2.6 5.4 4.6-2-1 5.2 5.3.5-3.6 4 2.6 3.5-5.6-.4.4 5L14 20l-5.3 3.2.4-5-5.6.4 2.6-3.5-3.6-4 5.3-.5-1-5.2 4.6 2Z" fill="#E8733A" stroke="#5A3A2E" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M14 12v28" stroke="#5A3A2E" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <path d="M48 84 C58 66 72 58 86 54" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+            <ellipse cx="62" cy="126" rx="15" ry="9" fill="#FF9F8F" opacity=".75"/>
+            <ellipse cx="158" cy="126" rx="15" ry="9" fill="#FF9F8F" opacity=".75"/>
+            <g class="open">
+              <ellipse cx="80" cy="110" rx="6.5" ry="8" fill="#5A3A2E"/>
+              <ellipse cx="140" cy="110" rx="6.5" ry="8" fill="#5A3A2E"/>
+              <circle cx="82.5" cy="107" r="2.2" fill="#fff"/>
+              <circle cx="142.5" cy="107" r="2.2" fill="#fff"/>
+            </g>
+            <g class="happy" fill="none" stroke="#5A3A2E" stroke-width="3.5" stroke-linecap="round">
+              <path d="M72 112 Q80 102 88 112"/>
+              <path d="M132 112 Q140 102 148 112"/>
+            </g>
+            <path d="M101 124 Q105.5 130 110 124 Q114.5 130 119 124" fill="none" stroke="#5A3A2E" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+    <p class="hint">(you can squish it)</p>
+  </header>
 
-<main class="stage">
-  <div class="envelope-wrap" id="envWrap">
-    <button class="envelope" id="envelope" aria-label="open the letter">
-      <span class="flap"></span>
-      <span class="seal">♥</span>
-      <span class="to-line">to: my favorite person</span>
+  <section class="envelope-area" aria-labelledby="envTitle">
+    <h2 id="envTitle">I wrote you something</h2>
+    <button id="envelope" aria-label="Open the letter" aria-expanded="false" aria-controls="letter">
+      <svg viewBox="0 0 320 210" aria-hidden="true">
+        <g class="wiggle">
+          <rect x="6" y="6" width="308" height="198" rx="14" fill="var(--paper)" stroke="#5A3A2E" stroke-width="3"/>
+          <path d="M6 204 L130 110 M314 204 L190 110" stroke="#5A3A2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path class="flap" d="M8 8 L160 120 L312 8 Z" fill="var(--blush)" stroke="#5A3A2E" stroke-width="3" stroke-linejoin="round"/>
+          <g class="seal">
+            <circle cx="160" cy="118" r="24" fill="#B8424E" stroke="#5A3A2E" stroke-width="3"/>
+            <path d="M160 130s-11-6.8-11-14.3a5.6 5.6 0 0 1 11-2.5 5.6 5.6 0 0 1 11 2.5c0 7.5-11 14.3-11 14.3Z" fill="#FFD9C9"/>
+          </g>
+          <text x="160" y="182" text-anchor="middle" font-family="Gaegu, Chalkboard SE, cursive" font-size="24" font-weight="700" fill="#5A3A2E">for chloe</text>
+        </g>
+      </svg>
     </button>
-    <p class="hint">tap to open ♡</p>
+    <p class="tap" id="tapHint">tap to open</p>
+
+    <article class="letter" id="letter" hidden>
+      <svg class="pin" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M14 2l2.6 5.4 4.6-2-1 5.2 5.3.5-3.6 4 2.6 3.5-5.6-.4.4 5L14 20l-5.3 3.2.4-5-5.6.4 2.6-3.5-3.6-4 5.3-.5-1-5.2 4.6 2Z" fill="#F2B84B" stroke="#5A3A2E" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M14 12v14" stroke="#5A3A2E" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+
+      <p class="greet">Hi my love,</p>
+
+      <p>It's Thanksgiving today, and it's our two months too. Two reasons to be thankful on the same day, and you're the biggest reason for both.</p>
+
+      <p>I just want you to know that I'm eternally grateful for you. For who you are, for everything you do, and for everything you've done for me. You listen to me when work gets to me, and when anything else gets to me too, and you never once make me feel like I'm too much. You're always there for me. Always. I don't think you realize how rare that is, or how much it means to me.</p>
+
+      <p>Even though we've only been together for two months, I can't imagine a life where I don't live it with you. It's funny how fast someone can go from new to feeling like home, but that's exactly what you've become for me.</p>
+
+      <p>I'm thankful for the little things too. The way you make an ordinary day feel lighter. The way you make me laugh right when I need it most. And every time we're outside together, on a trail or just looking at a view, it's better because you're standing next to me. The outdoors has always been my favorite place, and somehow you've made it even better.</p>
+
+      <p>Today, when everyone goes around the table and says what they're thankful for, you'll already know my answer. It's you. It's been you since the beginning.</p>
+
+      <p>Thank you for your patience, for your kindness, and for choosing me. I promise to keep showing you how much you mean to me, today, tomorrow, and for a long time after that. I care about you more than I know how to put into words, and you mean the world to me.</p>
+
+      <p>Happy Thanksgiving, and happy two months, Chloe.</p>
+
+      <p class="sign">Forever thankful for you,<strong>me</strong></p>
+    </article>
+  </section>
+
+  <div class="hug">
+    <button id="hugBtn">tap for a hug</button>
   </div>
 
-  <article class="letter" id="letter" aria-live="polite">
-    <span class="tape l"></span><span class="tape r"></span>
-    <p class="date" id="today"></p>
-    <p class="greeting">hi chloe,</p>
-
-    <div class="letter-body">
-      <p>There's so much I want to say, and I hope I don't mess it up too badly, so here goes: I have never been treated the way you treat me. It's so different from anything I've known that sometimes I honestly don't know how to act around it. It feels strange, but in the best way possible.</p>
-      <p>You make me feel loved and cared for in ways I never could before, and every single day it makes me fall a little more in love with you.</p>
-      <p>It's only been a month, but it already feels like you've always been here. I think about you when something funny happens and you're the first person I want to tell, when I'm having a rough day and just hearing from you fixes it, and pretty much every moment I'm not with you. You make even the ordinary stuff feel like something worth remembering.</p>
-      <p>I know I'm still figuring out how to be on the receiving end of all this, but I want you to know that I notice. Every little thing you do, every bit of patience and kindness, I see all of it. And I'm going to spend every month after this one trying to give you back even half of what you've given me.</p>
-      <p>Happy one month, Chloe. Here's to month two, and every single one after that.</p>
-    </div>
-
-    <p class="closing">all my love, always &amp; forever,</p>
-    <p class="signature" data-name="me">kevin</p>
-    <p class="ps">p.s. you're still way cuter than this letter</p>
-    <p class ="ps">p.s p.s i lovee youuuu</p>
-    <span class="doodle" aria-hidden="true">🌷</span>
-  </article>
-
-  <section class="extras" id="extras" hidden>
-    <div class="card">
-      <h2>we've been together for</h2>
-      <div class="counter">
-        <div><b id="cDays">0</b><small>days</small></div>
-        <div><b id="cHours">0</b><small>hours</small></div>
-        <div><b id="cMins">0</b><small>minutes</small></div>
-        <div><b id="cSecs">0</b><small>seconds</small></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>a little reason i like you</h2>
-      <p class="reason" id="reason">press the button ↓</p>
-      <button class="pill" id="reasonBtn">another one ♡</button>
-    </div>
-
-    <div style="text-align:center">
-      <button class="reread" id="reread">close the letter</button>
-    </div>
-  </section>
+  <footer>
+    <span class="hand">thankful for you, today and every day.</span>
+    happy two months 🍂
+  </footer>
 </main>
 
-<footer>made with too much love, for you</footer>
+<div id="overlay" role="dialog" aria-modal="true" aria-labelledby="hugTitle">
+  <div>
+    <svg class="big-heart" viewBox="0 0 26 24" aria-hidden="true">
+      <path d="M13 22.5S1.5 15.4 1.5 7.6A5.8 5.8 0 0 1 13 5a5.8 5.8 0 0 1 11.5 2.6C24.5 15.4 13 22.5 13 22.5Z" fill="#FF8F8F" stroke="#5A3A2E" stroke-width="1.1"/>
+    </svg>
+    <h3 id="hugTitle">hug delivered.</h3>
+    <p>A warm one, like a blanket on a cold November night.</p>
+    <p>Happy two months, Chloe. I'm so lucky it's you.</p>
+    <small>tap anywhere to close</small>
+  </div>
+</div>
 
 <script>
-  // when you two started dating (year, month - 1, day)
-  const START = new Date(2026, 8, 26);
+(function () {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const reasons = [
-    "the way you treat me like i matter",
-    "your laugh, especially at my dumb jokes",
-    "you're the first person i want to tell everything",
-    "one message from you fixes a bad day",
-    "how patient you are with me",
-    "you make the boring stuff fun",
-    "you're my favorite notification",
-    "you care in ways nobody has before",
-    "how kind you are to everyone",
-    "you make me want to be better",
-    "you feel like home already",
-    "you're really, really cute (sorry, it's true)",
-    "time with you always goes by too fast",
-    "you chose me, and i still can't believe it",
-  ];
-
-  const envelope = document.getElementById("envelope");
-  const envWrap  = document.getElementById("envWrap");
-  const letter   = document.getElementById("letter");
-  const extras   = document.getElementById("extras");
-
-  document.getElementById("today").textContent =
-    new Date().toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }).toLowerCase();
-
-  function burst(x, y, n = 18) {
-    const bits = ["♥", "♡", "✿", "❀", "💕", "✨"];
+  function hearts(x, y, n) {
+    if (reduced) n = Math.min(n, 3);
     for (let i = 0; i < n; i++) {
-      const s = document.createElement("span");
-      s.className = "burst";
-      s.textContent = bits[Math.floor(Math.random() * bits.length)];
-      s.style.left = x + "px";
-      s.style.top = y + "px";
-      s.style.color = "var(--rose)";
-      const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 120;
-      s.style.setProperty("--x", Math.cos(a) * d + "px");
-      s.style.setProperty("--y", Math.sin(a) * d + "px");
-      s.style.setProperty("--r", (Math.random() * 90 - 45) + "deg");
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 1200);
-    }
-  }
-
-  envelope.addEventListener("click", () => {
-    const r = envelope.getBoundingClientRect();
-    envelope.classList.add("open");
-    burst(r.left + r.width / 2, r.top + r.height / 2, 26);
-    setTimeout(() => {
-      envWrap.classList.add("gone");
-      letter.classList.add("show");
-      extras.hidden = false;
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        letter.classList.add("in");
-        extras.classList.add("in");
-      }));
-    }, 650);
-  });
-
-  document.getElementById("reread").addEventListener("click", () => {
-    letter.classList.remove("in");
-    extras.classList.remove("in");
-    setTimeout(() => {
-      letter.classList.remove("show");
-      extras.hidden = true;
-      envelope.classList.remove("open");
-      envWrap.classList.remove("gone");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 500);
-  });
-
-  // reasons button
-  const reasonEl = document.getElementById("reason");
-  let lastReason = -1;
-  document.getElementById("reasonBtn").addEventListener("click", (e) => {
-    let i;
-    do { i = Math.floor(Math.random() * reasons.length); } while (i === lastReason && reasons.length > 1);
-    lastReason = i;
-    reasonEl.style.opacity = 0;
-    setTimeout(() => { reasonEl.textContent = reasons[i]; reasonEl.style.opacity = 1; }, 200);
-    burst(e.clientX, e.clientY, 8);
-  });
-
-  // together-for counter
-  function tick() {
-    let diff = Math.max(0, Date.now() - START.getTime());
-    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
-    const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
-    const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
-    const s = Math.floor(diff / 1e3);
-    cDays.textContent = d; cHours.textContent = h; cMins.textContent = m; cSecs.textContent = s;
-  }
-  tick(); setInterval(tick, 1000);
-
-  // floating background hearts
-  const field = document.querySelector(".hearts");
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (let i = 0; i < 18; i++) {
       const h = document.createElement("span");
-      h.textContent = Math.random() > .5 ? "♥" : "♡";
-      h.style.left = Math.random() * 100 + "vw";
-      h.style.fontSize = (12 + Math.random() * 22) + "px";
-      h.style.animationDuration = (9 + Math.random() * 10) + "s";
-      h.style.animationDelay = (-Math.random() * 18) + "s";
-      h.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
-      h.style.setProperty("--spin", (Math.random() * 60 - 30) + "deg");
-      field.appendChild(h);
+      h.className = "fx heart";
+      h.style.left = x + "px";
+      h.style.top = y + "px";
+      h.style.setProperty("--dx", (Math.random() * 180 - 90) + "px");
+      h.style.setProperty("--dy", (-80 - Math.random() * 160) + "px");
+      h.style.setProperty("--r", (Math.random() * 60 - 30) + "deg");
+      h.style.setProperty("--s", (0.7 + Math.random() * 0.8).toFixed(2));
+      h.style.animationDelay = (i * 35) + "ms";
+      document.body.appendChild(h);
+      h.addEventListener("animationend", () => h.remove());
     }
   }
+  function leaves(n) {
+    if (reduced) return;
+    const kinds = ["a", "b", "c"];
+    for (let i = 0; i < n; i++) {
+      const l = document.createElement("span");
+      l.className = "fx leaf " + kinds[i % 3];
+      l.style.left = (Math.random() * (window.innerWidth - 30)) + "px";
+      l.style.top = "0px";
+      l.style.setProperty("--sw", (15 + Math.random() * 30) + "px");
+      l.style.setProperty("--r", (Math.random() * 540 - 270) + "deg");
+      l.style.setProperty("--t", (3.5 + Math.random() * 2.5).toFixed(2) + "s");
+      l.style.animationDelay = (Math.random() * 1.5).toFixed(2) + "s";
+      document.body.appendChild(l);
+      l.addEventListener("animationend", () => l.remove());
+    }
+  }
+  function centerOf(el) {
+    const r = el.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
+  }
+
+  // a gentle leaf fall when the page opens
+  setTimeout(() => leaves(10), 400);
+
+  // ----- Mochi -----
+  const mochi = document.getElementById("mochi");
+  const bubble = document.getElementById("bubble");
+  const lines = [
+    "squish received. gratitude levels rising.",
+    "two whole months! that's like... a lot of days.",
+    "save me some pie?",
+    "he really can't stop smiling about you.",
+    "ok that tickled.",
+    "psst. there's a letter for you below.",
+    "you're the best thing about this november."
+  ];
+  let li = 0;
+  mochi.addEventListener("click", () => {
+    mochi.classList.remove("squish");
+    void mochi.offsetWidth;
+    mochi.classList.add("squish");
+    bubble.textContent = lines[li % lines.length];
+    li++;
+    bubble.classList.add("pop");
+    setTimeout(() => bubble.classList.remove("pop"), 250);
+    const [x, y] = centerOf(mochi);
+    hearts(x, y - 30, 7);
+  });
+  mochi.addEventListener("animationend", (e) => {
+    if (e.animationName === "squish") mochi.classList.remove("squish");
+  });
+
+  // ----- Envelope -> letter -----
+  const env = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+  const tapHint = document.getElementById("tapHint");
+  env.addEventListener("click", () => {
+    if (env.classList.contains("opened")) {
+      letter.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    env.classList.add("opened");
+    env.setAttribute("aria-expanded", "true");
+    tapHint.textContent = "scroll down to read ↓";
+    const [x, y] = centerOf(env);
+    hearts(x, y, 10);
+    leaves(14);
+    setTimeout(() => {
+      letter.hidden = false;
+      letter.classList.add("show");
+      setTimeout(() => letter.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }), 120);
+    }, 550);
+  });
+
+  // ----- Hug -----
+  const overlay = document.getElementById("overlay");
+  const hugBtn = document.getElementById("hugBtn");
+  let hugLoop = null;
+  hugBtn.addEventListener("click", () => {
+    overlay.classList.add("on");
+    const w = window.innerWidth, h = window.innerHeight;
+    hearts(w / 2, h / 2, 16);
+    leaves(8);
+    if (!reduced) hugLoop = setInterval(() => hearts(Math.random() * w, h * 0.75, 3), 600);
+  });
+  overlay.addEventListener("click", () => {
+    overlay.classList.remove("on");
+    clearInterval(hugLoop);
+  });
+})();
 </script>
 </body>
 </html>
